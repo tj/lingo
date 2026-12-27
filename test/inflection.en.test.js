@@ -31,6 +31,28 @@ module.exports = {
     assert.equal(false, en.isPlural(1));
   },
 
+  'test regular -ves plurals and -ife exceptions': function(){
+    var pairs = {
+      drive: 'drives',
+      archive: 'archives',
+      incentive: 'incentives',
+      olive: 'olives',
+      safe: 'safes',
+      fife: 'fifes',
+      knife: 'knives',
+      pocketknife: 'pocketknives',
+      life: 'lives',
+      wife: 'wives',
+      midwife: 'midwives',
+      wolf: 'wolves',
+      shelf: 'shelves'
+    };
+    Object.keys(pairs).forEach(function(word){
+      assert.equal(en.pluralize(word), pairs[word]);
+      assert.equal(en.singularize(pairs[word]), word);
+    });
+  },
+
   'test .pluralize()': function(){
     assert.equal('ids', en.pluralize('id'));
     assert.equal('friends', en.pluralize('friend'));
